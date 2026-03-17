@@ -1,0 +1,1572 @@
+:root {
+    --bg: #080a0e;
+    --sf: #0f1218;
+    --sf2: #161b24;
+    --sf3: #1c2330;
+    --border: #1e2838;
+    --accent: #00e5ff;
+    --accent2: #7c3aed;
+    --green: #00ff88;
+    --red: #ff3a6e;
+    --yellow: #f59e0b;
+    --text: #c0ced8;
+    --muted: #3d5060;
+    --a: #22c55e;
+    --b: #ef4444;
+    --x: #3b82f6;
+    --y: #f59e0b;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* -- Header -- */
+.hdr {
+    background: var(--sf);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hdr::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent), var(--accent2));
+}
+
+.hdr-title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.hdr-sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 8.5px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+/* -- Status bar -- */
+.sbar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px;
+    background: var(--sf2);
+    border-bottom: 1px solid var(--border);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--muted);
+    flex-shrink: 0;
+    transition: all .3s;
+}
+
+.dot.ok {
+    background: var(--green);
+    box-shadow: 0 0 5px var(--green);
+}
+
+.dot.warn {
+    background: var(--yellow);
+    box-shadow: 0 0 5px var(--yellow);
+}
+
+#stxt {
+    flex: 1;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#stxt.ok {
+    color: var(--green);
+}
+
+#stxt.warn {
+    color: var(--yellow);
+}
+
+/* -- Section -- */
+.sec {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.sec-title {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+/* -- Mode cards -- */
+.mode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
+    gap: 5px;
+}
+
+.mc {
+    background: var(--sf2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 6px;
+    cursor: pointer;
+    transition: all .18s;
+    user-select: none;
+    min-width: 0;
+}
+
+.mc:hover {
+    border-color: rgba(0, 229, 255, .3);
+    background: var(--sf3);
+}
+
+.mc.active {
+    border-color: var(--accent);
+    background: rgba(0, 229, 255, .06);
+}
+
+.mc-icon {
+    font-size: 15px;
+    margin-bottom: 3px;
+    display: block;
+}
+
+.mc-name {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    color: var(--text);
+}
+
+.mc-desc {
+    font-size: 8px;
+    color: var(--muted);
+    margin-top: 2px;
+    line-height: 1.4;
+}
+
+.mc.active .mc-name {
+    color: var(--accent);
+}
+
+/* -- Inject / Remove -- */
+.btn-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 9px;
+}
+
+.btn {
+    flex: 1;
+    padding: 8px 6px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all .18s;
+    border: 1px solid;
+    white-space: nowrap;
+}
+
+.btn-inj {
+    border-color: var(--accent);
+    background: transparent;
+    color: var(--accent);
+}
+
+.btn-inj:hover {
+    background: rgba(0, 229, 255, .08);
+}
+
+.btn-inj.hidden {
+    display: none;
+}
+
+.btn-rem {
+    border-color: var(--red);
+    background: transparent;
+    color: var(--red);
+    display: none;
+}
+
+.btn-rem:hover {
+    background: rgba(255, 58, 110, .08);
+}
+
+.btn-rem.show {
+    display: block;
+}
+
+.warn-box {
+    background: rgba(245, 158, 11, .06);
+    border: 1px solid rgba(245, 158, 11, .18);
+    border-radius: 5px;
+    padding: 6px 8px;
+    margin-top: 7px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 8px;
+    color: rgba(245, 158, 11, .8);
+    line-height: 1.5;
+    display: none;
+}
+
+.warn-box.show {
+    display: block;
+}
+
+/* -- Generic small buttons -- */
+.ico-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0 2px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1;
+    transition: color .15s;
+    flex-shrink: 0;
+}
+
+.ico-btn:hover {
+    color: var(--accent);
+}
+
+.ico-btn.danger:hover {
+    color: var(--red);
+}
+
+/* -- Gamepad slot -- */
+.slot-btns {
+    display: flex;
+    gap: 4px;
+}
+
+.slot-btn {
+    flex: 1;
+    padding: 4px 2px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--sf2);
+    color: var(--muted);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    cursor: pointer;
+    text-align: center;
+    transition: all .15s;
+}
+
+.slot-btn.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0, 229, 255, .06);
+}
+
+.slot-note {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 7.5px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.4;
+}
+
+/* -- Opacity / sliders -- */
+.op-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 5px 0;
+}
+
+.op-row+.op-row {
+    border-top: 1px solid var(--border);
+}
+
+.op-top {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.op-name {
+    flex: 1;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.op-val {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    color: var(--accent);
+    min-width: 28px;
+    text-align: right;
+}
+
+.op-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+}
+
+input[type=range].sl {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 1;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+}
+
+input[type=range].sl::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 4px rgba(0, 229, 255, .5);
+    cursor: pointer;
+}
+
+/* -- Haptic toggle -- */
+.haptic-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.haptic-lbl {
+    flex: 1;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.toggle-sw {
+    position: relative;
+    width: 30px;
+    height: 16px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.toggle-sw input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+.toggle-track {
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    background: var(--sf3);
+    border: 1px solid var(--border);
+    transition: background .2s;
+}
+
+.toggle-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--muted);
+    transition: transform .2s, background .2s;
+}
+
+.toggle-sw input:checked~.toggle-track {
+    background: rgba(0, 229, 255, .15);
+    border-color: var(--accent);
+}
+
+.toggle-sw input:checked~.toggle-thumb {
+    transform: translateX(14px);
+    background: var(--accent);
+}
+
+/* -- Button layout theme -- */
+.theme-btns {
+    display: flex;
+    gap: 5px;
+}
+
+.theme-btn {
+    flex: 1;
+    padding: 5px 4px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--sf2);
+    cursor: pointer;
+    text-align: center;
+    transition: all .15s;
+    user-select: none;
+}
+
+.theme-btn:hover {
+    border-color: rgba(0, 229, 255, .3);
+}
+
+.theme-btn.active {
+    border-color: var(--accent);
+    background: rgba(0, 229, 255, .06);
+}
+
+.theme-icon {
+    font-size: 13px;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.theme-name {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 8px;
+    color: var(--muted);
+}
+
+.theme-btn.active .theme-name {
+    color: var(--accent);
+}
+
+/* -- Sidebar controller -- */
+#sc {
+    display: none;
+}
+
+#sc.show {
+    display: block;
+}
+
+.sc-fb {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 2px solid;
+    background: transparent;
+    cursor: pointer;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+    transition: background .07s;
+    user-select: none;
+}
+
+.sc-fb.a {
+    border-color: var(--a);
+    color: var(--a);
+}
+
+.sc-fb.a.p {
+    background: var(--a);
+    color: #000;
+}
+
+.sc-fb.b {
+    border-color: var(--b);
+    color: var(--b);
+}
+
+.sc-fb.b.p {
+    background: var(--b);
+    color: #000;
+}
+
+.sc-fb.x {
+    border-color: var(--x);
+    color: var(--x);
+}
+
+.sc-fb.x.p {
+    background: var(--x);
+    color: #000;
+}
+
+.sc-fb.y {
+    border-color: var(--y);
+    color: var(--y);
+}
+
+.sc-fb.y.p {
+    background: var(--y);
+    color: #000;
+}
+
+.sc-btn {
+    background: var(--sf3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    touch-action: none;
+    transition: all .07s;
+    padding: 3px 6px;
+    user-select: none;
+    white-space: nowrap;
+}
+
+.sc-btn.p {
+    background: rgba(0, 229, 255, .2);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.sc-row {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.sc-row.sp {
+    justify-content: space-between;
+}
+
+.f1 {
+    flex: 1;
+}
+
+.tc {
+    text-align: center;
+}
+
+.sc-dp {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    width: 72px;
+    flex-shrink: 0;
+}
+
+.sc-dpb {
+    aspect-ratio: 1;
+    background: var(--sf3);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    color: var(--muted);
+    touch-action: none;
+    transition: all .07s;
+    user-select: none;
+}
+
+.sc-dpb.p {
+    background: rgba(0, 229, 255, .2);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.sc-dpc {
+    background: rgba(255, 255, 255, .02);
+    border: 1px solid rgba(255, 255, 255, .05);
+    border-radius: 3px;
+}
+
+.sc-sys {
+    border-radius: 10px;
+    font-size: 8px;
+    padding: 2px 7px;
+}
+
+.sc-sys.p {
+    background: rgba(124, 58, 237, .3);
+    border-color: var(--accent2);
+    color: #a78bfa;
+}
+
+.sc-home {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--accent2);
+    color: var(--accent2);
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    touch-action: none;
+    transition: background .07s;
+    user-select: none;
+}
+
+.sc-home.p {
+    background: rgba(124, 58, 237, .3);
+}
+
+.sc-tc {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.sc-tl {
+    font-size: 7px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.sc-tt {
+    height: 10px;
+    background: rgba(255, 255, 255, .04);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    position: relative;
+    cursor: pointer;
+    touch-action: none;
+    overflow: hidden;
+}
+
+.sc-tf {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    border-radius: 2px;
+}
+
+.sc-stks {
+    display: flex;
+    justify-content: space-around;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.sc-sw {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.sc-sl {
+    font-size: 7px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+.sc-sz {
+    width: 62px;
+    height: 62px;
+    background: rgba(255, 255, 255, .03);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    position: relative;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.sc-sk {
+    width: 18px;
+    height: 18px;
+    background: rgba(8, 10, 14, .9);
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    box-shadow: 0 0 6px rgba(0, 229, 255, .4);
+    cursor: grab;
+    touch-action: none;
+}
+
+.sc-sk.p {
+    box-shadow: 0 0 14px rgba(0, 229, 255, .7);
+}
+
+.sc-sv {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 7px;
+    color: var(--muted);
+}
+
+/* -- Hotkey row -- */
+.hk-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--sf2);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 6px 9px;
+}
+
+.hk-row.cap {
+    border-color: var(--yellow);
+    background: rgba(245, 158, 11, .05);
+}
+
+.hk-label {
+    flex: 1;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.hk-val {
+    background: var(--sf3);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 2px 7px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    color: var(--accent);
+    min-width: 100px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.hk-set {
+    background: none;
+    border: 1px solid var(--muted);
+    border-radius: 3px;
+    color: var(--muted);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 7px;
+    padding: 2px 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .15s;
+    flex-shrink: 0;
+}
+
+.hk-set:hover,
+.hk-set.cap {
+    border-color: var(--yellow);
+    color: var(--yellow);
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1
+    }
+
+    50% {
+        opacity: .4
+    }
+}
+
+.hk-set.cap {
+    animation: pulse .8s infinite;
+}
+
+.hk-note {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 8px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-top: 5px;
+}
+
+.hk-note a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.hk-note a:hover {
+    text-decoration: underline;
+}
+
+/* -- Sensitivity curve -- */
+#op-hud-sec {
+    display: none;
+}
+
+#op-hud-sec.show {
+    display: block;
+}
+
+#curve-sec {
+    display: none;
+}
+
+#curve-sec.show {
+    display: block;
+}
+
+.curve-presets {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+.curve-preset {
+    flex: 1;
+    padding: 4px 2px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--sf2);
+    color: var(--muted);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: all .15s;
+}
+
+.curve-preset.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0, 229, 255, .06);
+}
+
+canvas#curve-canvas {
+    display: block;
+    width: 100%;
+    height: 120px;
+    border-radius: 5px;
+    background: var(--sf2);
+    border: 1px solid var(--border);
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.curve-hint {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 7.5px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+/* -- Mouse → joystick settings -- */
+#ms-sec {
+    display: none;
+}
+
+#ms-sec.show {
+    display: block;
+}
+
+.ms-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 5px 0;
+}
+
+.ms-row+.ms-row {
+    border-top: 1px solid var(--border);
+}
+
+.ms-top {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.ms-name {
+    flex: 1;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.ms-val {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    color: var(--accent);
+    min-width: 34px;
+    text-align: right;
+}
+
+.ms-desc {
+    font-size: 8px;
+    color: var(--muted);
+    line-height: 1.4;
+}
+
+.ms-tips {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1px;
+}
+
+.ms-tip-lo {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 7.5px;
+    color: rgba(245, 158, 11, .7);
+}
+
+.ms-tip-hi {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 7.5px;
+    color: rgba(0, 229, 255, .7);
+}
+
+.ms-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+}
+
+/* -- Key bindings -- */
+#kb-sec {
+    display: none;
+}
+
+#kb-sec.show {
+    display: block;
+}
+
+.bl {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.br {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--sf2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 4px 7px;
+    min-width: 0;
+}
+
+.br.cap {
+    border-color: var(--yellow);
+    background: rgba(245, 158, 11, .05);
+}
+
+.bn {
+    flex: 1;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 60px;
+}
+
+.bk {
+    background: var(--sf3);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1px 5px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 8.5px;
+    color: var(--accent);
+    min-width: 44px;
+    max-width: 72px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 0;
+}
+
+.bset {
+    background: none;
+    border: 1px solid var(--muted);
+    border-radius: 3px;
+    color: var(--muted);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 7px;
+    padding: 2px 5px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .15s;
+    flex-shrink: 0;
+}
+
+.bset:hover,
+.bset.cap {
+    border-color: var(--yellow);
+    color: var(--yellow);
+}
+
+.bset.cap {
+    animation: pulse .8s infinite;
+}
+
+/* -- Key reference -- */
+#km-sec {
+    display: none;
+}
+
+#km-sec.show {
+    display: block;
+}
+
+.km {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px 10px;
+}
+
+.kmr {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+}
+
+.kmk {
+    background: var(--sf3);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1px 5px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 8px;
+    color: var(--accent);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.kml {
+    font-size: 9px;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* -- Preset profiles -- */
+#preset-sec {
+    display: none;
+}
+
+#preset-sec.show {
+    display: block;
+}
+
+.preset-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 7px;
+    max-height: 130px;
+    overflow-y: auto;
+}
+
+.preset-item {
+    background: var(--sf2);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 5px 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: border-color .15s;
+}
+
+.preset-item:hover {
+    border-color: rgba(0, 229, 255, .3);
+}
+
+.preset-item.active {
+    border-color: var(--accent);
+    background: rgba(0, 229, 255, .05);
+}
+
+.preset-name {
+    flex: 1;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.preset-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 7px;
+    padding: 1px 4px;
+    border-radius: 3px;
+    background: rgba(0, 229, 255, .1);
+    color: var(--accent);
+    flex-shrink: 0;
+}
+
+.preset-controls {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.p-btn {
+    padding: 4px 8px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--sf2);
+    color: var(--muted);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .15s;
+}
+
+.p-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.p-btn.danger:hover {
+    border-color: var(--red);
+    color: var(--red);
+}
+
+.preset-hk-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 7px;
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+}
+
+.preset-hk-lbl {
+    font-size: 9px;
+    color: var(--muted);
+    flex: 1;
+}
+
+.preset-hk-val {
+    background: var(--sf3);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 2px 6px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 8.5px;
+    color: var(--accent);
+    min-width: 60px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.preset-hk-set {
+    background: none;
+    border: 1px solid var(--muted);
+    border-radius: 3px;
+    color: var(--muted);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 7px;
+    padding: 2px 5px;
+    cursor: pointer;
+    transition: all .15s;
+    flex-shrink: 0;
+}
+
+.preset-hk-set:hover,
+.preset-hk-set.cap {
+    border-color: var(--yellow);
+    color: var(--yellow);
+}
+
+.preset-hk-set.cap {
+    animation: pulse .8s infinite;
+}
+
+/* -- Macro builder -- */
+#macro-sec {
+    display: none;
+}
+
+#macro-sec.show {
+    display: block;
+}
+
+.macro-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 7px;
+    max-height: 120px;
+    overflow-y: auto;
+}
+
+.macro-item {
+    background: var(--sf2);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 5px 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: border-color .15s;
+}
+
+.macro-item:hover {
+    border-color: rgba(0, 229, 255, .3);
+}
+
+.macro-item.sel {
+    border-color: var(--accent);
+    background: rgba(0, 229, 255, .05);
+}
+
+.macro-name-lbl {
+    flex: 1;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.macro-step-count {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 7.5px;
+    color: var(--muted);
+    flex-shrink: 0;
+}
+
+.macro-hk-badge {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 7px;
+    padding: 1px 4px;
+    border-radius: 3px;
+    background: rgba(124, 58, 237, .15);
+    color: #a78bfa;
+    flex-shrink: 0;
+}
+
+.macro-empty {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 8px;
+    color: var(--muted);
+    padding: 4px 2px;
+}
+
+.macro-controls {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-bottom: 7px;
+}
+
+.m-btn {
+    padding: 4px 8px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--sf2);
+    color: var(--muted);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .15s;
+}
+
+.m-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.m-btn.danger:hover {
+    border-color: var(--red);
+    color: var(--red);
+}
+
+.m-btn.playing {
+    border-color: var(--green);
+    color: var(--green);
+    animation: pulse .6s infinite;
+}
+
+/* Step list */
+.step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-bottom: 7px;
+    max-height: 160px;
+    overflow-y: auto;
+}
+
+.step-item {
+    background: var(--sf2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 4px 7px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: border-color .15s;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 8px;
+}
+
+.step-item:hover {
+    border-color: rgba(0, 229, 255, .3);
+}
+
+.step-item.sel {
+    border-color: rgba(0, 229, 255, .5);
+}
+
+.step-item.editing {
+    border-color: var(--yellow);
+    background: rgba(245, 158, 11, .04);
+}
+
+.step-num {
+    color: var(--muted);
+    min-width: 12px;
+    flex-shrink: 0;
+}
+
+.step-parallel {
+    color: var(--accent2);
+    font-size: 9px;
+    flex-shrink: 0;
+}
+
+.step-desc {
+    flex: 1;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.step-dur {
+    color: var(--green);
+    flex-shrink: 0;
+}
+
+.step-delay {
+    color: var(--muted);
+    flex-shrink: 0;
+}
+
+/* Step editor */
+.step-editor {
+    background: rgba(22, 27, 36, 0.8);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 8px;
+    margin-bottom: 7px;
+}
+
+.step-editor.hidden {
+    display: none;
+}
+
+.se-title {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 8px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+}
+
+.se-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 5px;
+    flex-wrap: wrap;
+}
+
+.se-lbl {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 8px;
+    color: var(--muted);
+    min-width: 50px;
+    flex-shrink: 0;
+}
+
+.se-sel {
+    background: var(--sf2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--text);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 8px;
+    padding: 2px 4px;
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+}
+
+.se-num {
+    background: var(--sf2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--text);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 8px;
+    padding: 2px 4px;
+    width: 60px;
+    flex-shrink: 0;
+}
+
+.se-unit {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 7.5px;
+    color: var(--muted);
+    flex-shrink: 0;
+}
+
+.se-check-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 5px;
+}
+
+.se-check-lbl {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 8px;
+    color: var(--muted);
+}
+
+.se-check-note {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 7.5px;
+    color: rgba(124, 58, 237, .8);
+}
+
+.se-add {
+    padding: 4px 10px;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    background: rgba(0, 229, 255, .06);
+    color: var(--accent);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 8px;
+    cursor: pointer;
+    transition: all .15s;
+}
+
+.se-add:hover {
+    background: rgba(0, 229, 255, .12);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Macro hotkey */
+.macro-hk-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 4px;
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+}
+
+.macro-hk-lbl {
+    font-size: 9px;
+    color: var(--muted);
+    flex: 1;
+}
+
+.macro-hk-val {
+    background: var(--sf3);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 2px 6px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 8.5px;
+    color: var(--accent);
+    min-width: 60px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.macro-hk-set {
+    background: none;
+    border: 1px solid var(--muted);
+    border-radius: 3px;
+    color: var(--muted);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 7px;
+    padding: 2px 5px;
+    cursor: pointer;
+    transition: all .15s;
+    flex-shrink: 0;
+}
+
+.macro-hk-set:hover,
+.macro-hk-set.cap {
+    border-color: var(--yellow);
+    color: var(--yellow);
+}
+
+.macro-hk-set.cap {
+    animation: pulse .8s infinite;
+}

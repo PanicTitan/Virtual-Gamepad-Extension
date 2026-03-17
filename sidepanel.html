@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Virtual Gamepad</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="sidepanel.css">
+</head>
+
+<body>
+
+    <!-- ── Header ── -->
+    <div class="hdr">
+        <div class="hdr-title">⬡ VIRTUAL GAMEPAD</div>
+        <div class="hdr-sub">v17 · Inspired by virtual-gamepad-lib by KW-M</div>
+    </div>
+
+    <!-- ── Status bar ── -->
+    <div class="sbar">
+        <div class="dot" id="dot"></div>
+        <span id="stxt">SELECT MODE &amp; INJECT</span>
+    </div>
+
+    <!-- ── Mode selection + Inject/Remove ── -->
+    <div class="sec">
+        <div class="sec-title">// Mode</div>
+        <div class="mode-grid">
+            <div class="mc active" id="mode-overlay">
+                <span class="mc-icon">🎮</span>
+                <div class="mc-name">Visual</div>
+                <div class="mc-desc">Floating on-page controller</div>
+            </div>
+            <div class="mc" id="mode-sidebar">
+                <span class="mc-icon">📟</span>
+                <div class="mc-name">Sidebar</div>
+                <div class="mc-desc">Control from this panel</div>
+            </div>
+            <div class="mc" id="mode-mouse">
+                <span class="mc-icon">⌨️</span>
+                <div class="mc-name">KB+Mouse</div>
+                <div class="mc-desc">Keyboard &amp; mouse input</div>
+            </div>
+        </div>
+        <div class="btn-row">
+            <button class="btn btn-inj" id="btn-inj">⚡ Inject Gamepad</button>
+            <button class="btn btn-rem" id="btn-rem">✕ Remove</button>
+        </div>
+        <div class="warn-box" id="warn">
+            ⚠ Page may need a refresh for the API patch to take effect.
+            After refreshing, re-open the panel and inject again.
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════════════
+        SHARED SECTION: Gamepad Slot
+        Shown for all modes — lets you appear as controller 1, 2, 3 or 4.
+    ══════════════════════════════════════════════════════════════════════════ -->
+    <div class="sec" id="slot-sec">
+        <div class="sec-title">// Gamepad Slot</div>
+        <div class="slot-btns" id="slot-btns">
+            <div class="slot-btn active" data-slot="0">P1</div>
+            <div class="slot-btn" data-slot="1">P2</div>
+            <div class="slot-btn" data-slot="2">P3</div>
+            <div class="slot-btn" data-slot="3">P4</div>
+        </div>
+        <div class="slot-note">Inject as a different player slot. Useful when real controllers are connected.</div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════════════
+        VISUAL OVERLAY SECTIONS
+        Order: slot (above) · opacity · haptic pulse · button layout · hotkey
+    ══════════════════════════════════════════════════════════════════════════ -->
+
+    <!-- Overlay opacity (Visual overlay only — between slot and haptic) -->
+    <div class="sec" id="op-overlay-sec">
+        <div class="sec-title">// Display</div>
+        <div id="op-overlay-row"></div>
+    </div>
+
+    <!-- Haptic pulse indicator (Visual overlay only) -->
+    <div class="sec" id="haptic-sec">
+        <div class="sec-title">// Haptic Pulse</div>
+        <div class="haptic-row">
+            <span class="haptic-lbl">Vibration indicator</span>
+            <label class="toggle-sw">
+                <input type="checkbox" id="haptic-toggle" checked />
+                <div class="toggle-track"></div>
+                <div class="toggle-thumb"></div>
+            </label>
+        </div>
+        <div class="slot-note" style="margin-top:5px">Panel shakes and shows motor bars when the game calls
+            vibrationActuator.</div>
+    </div>
+
+    <!-- Button layout theme (Visual overlay only) -->
+    <div class="sec" id="theme-sec">
+        <div class="sec-title">// Button Layout</div>
+        <div class="theme-btns">
+            <div class="theme-btn active" data-theme="xbox">
+                <span class="theme-icon">🟢</span>
+                <div class="theme-name">Xbox</div>
+            </div>
+            <div class="theme-btn" data-theme="ps">
+                <span class="theme-icon">🔵</span>
+                <div class="theme-name">PlayStation</div>
+            </div>
+            <div class="theme-btn" data-theme="switch">
+                <span class="theme-icon">🔴</span>
+                <div class="theme-name">Switch</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════════════
+        SIDEBAR MODE: on-screen controller
+    ══════════════════════════════════════════════════════════════════════════ -->
+    <div class="sec" id="sc">
+        <div class="sec-title">// Controller</div>
+        <!-- Bumpers -->
+        <div class="sc-row sp">
+            <button class="sc-btn f1 tc" id="sc-lb">LB</button>
+            <div style="width:6px"></div>
+            <button class="sc-btn f1 tc" id="sc-rb">RB</button>
+        </div>
+        <!-- Triggers -->
+        <div class="sc-row sp" style="margin-bottom:8px">
+            <div class="sc-tc">
+                <div class="sc-tl">LT</div>
+                <div class="sc-tt" id="sc-lt">
+                    <div class="sc-tf" id="sc-ltf"></div>
+                </div>
+            </div>
+            <div style="width:6px"></div>
+            <div class="sc-tc">
+                <div class="sc-tl">RT</div>
+                <div class="sc-tt" id="sc-rt">
+                    <div class="sc-tf" id="sc-rtf"></div>
+                </div>
+            </div>
+        </div>
+        <!-- D-pad / System / Face -->
+        <div class="sc-row sp" style="align-items:center;margin-top:7px">
+            <div class="sc-dp">
+                <div></div>
+                <div class="sc-dpb" id="sc-du">▲</div>
+                <div></div>
+                <div class="sc-dpb" id="sc-dl">◀</div>
+                <div class="sc-dpc"></div>
+                <div class="sc-dpb" id="sc-dr">▶</div>
+                <div></div>
+                <div class="sc-dpb" id="sc-dd">▼</div>
+                <div></div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+                <button class="sc-btn sc-sys" id="sc-sel">SEL</button>
+                <div class="sc-home" id="sc-home">⊙</div>
+                <button class="sc-btn sc-sys" id="sc-sta">STA</button>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:76px">
+                <div></div><button class="sc-fb y" id="sc-y">Y</button>
+                <div></div>
+                <button class="sc-fb x" id="sc-x">X</button>
+                <div></div><button class="sc-fb b" id="sc-b">B</button>
+                <div></div><button class="sc-fb a" id="sc-a">A</button>
+                <div></div>
+            </div>
+        </div>
+        <!-- Joysticks -->
+        <div class="sc-stks">
+            <div class="sc-sw">
+                <div class="sc-sl">L3·click</div>
+                <div class="sc-sz" id="sc-szl">
+                    <div class="sc-sk" id="sc-skl"></div>
+                </div>
+                <div class="sc-sv" id="sc-lv">0.00 · 0.00</div>
+            </div>
+            <div class="sc-sw">
+                <div class="sc-sl">R3·click</div>
+                <div class="sc-sz" id="sc-szr">
+                    <div class="sc-sk" id="sc-skr"></div>
+                </div>
+                <div class="sc-sv" id="sc-rv">0.00 · 0.00</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════════════
+        KB+MOUSE SECTIONS
+        Order: slot (above) · curve · joystick · bindings · opacity (above) ·
+            reference · profiles · macros · hotkey (below)
+    ══════════════════════════════════════════════════════════════════════════ -->
+
+    <!-- RS Sensitivity curve -->
+    <div class="sec" id="curve-sec">
+        <div class="sec-title">// RS Sensitivity Curve</div>
+        <div class="curve-presets" id="curve-presets">
+            <div class="curve-preset active" data-preset="linear">Linear</div>
+            <div class="curve-preset" data-preset="expo">Expo</div>
+            <div class="curve-preset" data-preset="scurve">S-Curve</div>
+            <div class="curve-preset" data-preset="custom">Custom</div>
+        </div>
+        <canvas id="curve-canvas" width="220" height="120"></canvas>
+        <div class="curve-hint">Custom: drag points · right-click to remove · click empty area to add</div>
+    </div>
+
+    <!-- Mouse → joystick settings -->
+    <div class="sec" id="ms-sec">
+        <div class="sec-title">// Mouse → Joystick</div>
+        <div id="ms-rows"></div>
+    </div>
+
+    <!-- Key bindings -->
+    <div class="sec" id="kb-sec">
+        <div class="sec-title">
+            // Key Bindings
+            <button class="ico-btn" id="kb-reset-all" style="font-size:9px">↺ All</button>
+        </div>
+        <div class="bl" id="bl"></div>
+    </div>
+
+    <!-- HUD opacity (KB+Mouse only — between bindings and key reference) -->
+    <div class="sec" id="op-hud-sec">
+        <div class="sec-title">// HUD Display</div>
+        <div id="op-hud-row"></div>
+    </div>
+
+    <!-- Key reference -->
+    <div class="sec" id="km-sec">
+        <div class="sec-title">// Key Reference</div>
+        <div class="km" id="km"></div>
+    </div>
+
+    <!-- Preset profiles -->
+    <div class="sec" id="preset-sec">
+        <div class="sec-title">// Profiles</div>
+        <div class="preset-list" id="preset-list"></div>
+        <div class="preset-controls">
+            <button class="p-btn" id="preset-save-new">+ Add New</button>
+            <button class="p-btn danger" id="preset-delete">Delete</button>
+        </div>
+        <div class="preset-hk-row">
+            <span class="preset-hk-lbl">Cycle hotkey</span>
+            <span class="preset-hk-val" id="preset-hk-val">None</span>
+            <button class="preset-hk-set" id="preset-hk-set">SET</button>
+            <button class="ico-btn danger" id="preset-hk-clear" title="Clear">✕</button>
+        </div>
+    </div>
+
+    <!-- Macro builder -->
+    <div class="sec" id="macro-sec">
+        <div class="sec-title">// Macros</div>
+
+        <!-- Macro list -->
+        <div class="macro-list" id="macro-list"></div>
+
+        <!-- Macro controls -->
+        <div class="macro-controls">
+            <button class="m-btn" id="mac-new">+ New</button>
+            <button class="m-btn" id="mac-play">▶ Play</button>
+            <button class="m-btn" id="mac-stop">■ Stop</button>
+            <button class="m-btn danger" id="mac-delete">Delete</button>
+        </div>
+
+        <!-- Step list for selected macro -->
+        <div class="step-list" id="step-list"></div>
+
+        <!-- Step editor -->
+        <div class="step-editor hidden" id="step-editor">
+            <div class="se-title" id="se-title">// ADD STEP</div>
+
+            <!-- Action type -->
+            <div class="se-row">
+                <span class="se-lbl">Action</span>
+                <select class="se-sel" id="se-type">
+                    <option value="button">Button press</option>
+                    <option value="trigger">Trigger (LT/RT)</option>
+                    <option value="axis">Joystick axis</option>
+                </select>
+            </div>
+
+            <!-- Button sub-row -->
+            <div class="se-row" id="se-btn-row">
+                <span class="se-lbl">Button</span>
+                <select class="se-sel" id="se-button">
+                    <option value="0">A</option>
+                    <option value="1">B</option>
+                    <option value="2">X</option>
+                    <option value="3">Y</option>
+                    <option value="4">LB</option>
+                    <option value="5">RB</option>
+                    <option value="8">Select</option>
+                    <option value="9">Start</option>
+                    <option value="10">L3</option>
+                    <option value="11">R3</option>
+                    <option value="12">D-Up</option>
+                    <option value="13">D-Down</option>
+                    <option value="14">D-Left</option>
+                    <option value="15">D-Right</option>
+                    <option value="16">Home</option>
+                </select>
+            </div>
+
+            <!-- Trigger sub-row -->
+            <div class="se-row hidden" id="se-trig-row">
+                <span class="se-lbl">Trigger</span>
+                <select class="se-sel" id="se-trigger">
+                    <option value="6">LT</option>
+                    <option value="7">RT</option>
+                </select>
+                <span class="se-lbl" style="min-width:auto">Force</span>
+                <input class="se-num" id="se-tforce" type="number" min="0" max="1" step="0.05" value="1" />
+            </div>
+
+            <!-- Axis sub-row -->
+            <div class="se-row hidden" id="se-axis-row">
+                <span class="se-lbl">Axis</span>
+                <select class="se-sel" id="se-axis">
+                    <option value="0">LS X (left/right)</option>
+                    <option value="1">LS Y (up/down)</option>
+                    <option value="2">RS X (left/right)</option>
+                    <option value="3">RS Y (up/down)</option>
+                </select>
+                <span class="se-lbl" style="min-width:auto">Value</span>
+                <input class="se-num" id="se-avalue" type="number" min="-1" max="1" step="0.05" value="1" />
+            </div>
+
+            <!-- Duration + delay -->
+            <div class="se-row">
+                <span class="se-lbl">Hold</span>
+                <input class="se-num" id="se-duration" type="number" min="10" max="10000" step="10" value="100" />
+                <span class="se-unit">ms</span>
+                <span class="se-lbl" style="min-width:40px;text-align:right">Gap after</span>
+                <input class="se-num" id="se-delay" type="number" min="0" max="10000" step="10" value="0" />
+                <span class="se-unit">ms</span>
+            </div>
+
+            <!-- Parallel checkbox -->
+            <div class="se-check-row">
+                <input type="checkbox" id="se-parallel" />
+                <label for="se-parallel" class="se-check-lbl">Parallel</label>
+                <span class="se-check-note">— starts simultaneously with previous step</span>
+            </div>
+
+            <!-- Confirm / cancel -->
+            <div class="se-row" style="justify-content:flex-end;gap:5px">
+                <button class="m-btn" id="se-cancel">Cancel</button>
+                <button class="se-add" id="se-confirm">Add Step</button>
+            </div>
+        </div>
+
+        <!-- Add step button -->
+        <button class="m-btn" id="mac-add-step" style="width:100%;text-align:center;margin-bottom:6px">+ Add
+            Step</button>
+
+        <!-- Per-macro hotkey -->
+        <div class="macro-hk-row">
+            <span class="macro-hk-lbl">Play hotkey</span>
+            <span class="macro-hk-val" id="mac-hk-val">None</span>
+            <button class="macro-hk-set" id="mac-hk-set">SET</button>
+            <button class="ico-btn danger" id="mac-hk-clear" title="Clear">✕</button>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════════════
+        SHARED: Toggle Hotkey — always last
+    ══════════════════════════════════════════════════════════════════════════ -->
+    <div class="sec">
+        <div class="sec-title">// Toggle Hotkey</div>
+        <div class="hk-row" id="hk-row">
+            <span class="hk-label">Inject / Remove</span>
+            <span class="hk-val" id="hk-val">Alt+Shift+G</span>
+            <button class="hk-set" id="hk-set">SET</button>
+            <button class="ico-btn danger" id="hk-clear" title="Clear">✕</button>
+            <button class="ico-btn" id="hk-reset" title="Reset">↺</button>
+        </div>
+        <div class="hk-note">
+            Works in-page while game is focused. Also configurable at
+            <a href="#" id="shortcuts-link">chrome://extensions/shortcuts</a>
+        </div>
+    </div>
+
+    <script src="sidepanel.js"></script>
+</body>
+
+</html>
