@@ -34,6 +34,28 @@ Games that read `navigator.getGamepads()` will see a connected controller, enabl
 
 ---
 
+## 📸 Showcase
+
+<div align="center">
+
+### Visual Mode
+| Disabled | Enabled |
+| :---: | :---: |
+| ![Visual Mode Disabled](showcase/visual-mode-disabled.png) | ![Visual Mode Enabled](showcase/visual-mode-enabled.png) |
+
+### Sidebar & KB+Mouse
+| Sidebar Mode | KB+Mouse (1/4) | KB+Mouse (2/4) |
+| :---: | :---: | :---: |
+| ![Sidebar](showcase/sidebar-mode.png) | ![KB 01](showcase/mouse-keyboard-part-01.png) | ![KB 02](showcase/mouse-keyboard-part-02.png) |
+
+| KB+Mouse (3/4) | KB+Mouse (4/4) |
+| :---: | :---: |
+| ![KB 03](showcase/mouse-keyboard-part-03.png) | ![KB 04](showcase/mouse-keyboard-part-04.png) |
+
+</div>
+
+---
+
 ## 🚀 Installation
 
 > The extension is loaded manually as an **unpacked extension** (Developer Mode).
